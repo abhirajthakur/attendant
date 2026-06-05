@@ -1,5 +1,6 @@
-import { NextFunction, Request, Response } from "express";
 import { z } from "zod";
+
+import type { NextFunction, Request, Response } from "express";
 
 type RequestPart = "body" | "query" | "params";
 

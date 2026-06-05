@@ -8,6 +8,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "strict": true,
+    "verbatimModuleSyntax": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,

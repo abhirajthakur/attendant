@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
-import env from "../config/env";
+import env from "../config/env.js";
 
-import type { Message } from "../db/schema";
+import type { Message } from "../db/schema.js";
 
 const ai = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY!,

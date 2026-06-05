@@ -4,10 +4,10 @@ import {
   getMessages,
   getRecentMessages,
   saveMessage,
-} from "../db/queries";
-import { generateReply } from "./llm.service";
+} from "../db/queries.js";
+import { generateReply } from "./llm.service.js";
 
-import type { Message } from "../db/schema";
+import type { Message } from "../db/schema.js";
 
 const CONTEXT_WINDOW = 10;
 

@@ -1,8 +1,9 @@
-import { NextFunction, Request, Response, Router } from "express";
+import { Router } from "express";
 import { validate } from "../middleware/validate.js";
 import { sendMessageSchema, sessionIdParamSchema } from "../schemas/chat.schemas.js";
 import { getConversationHistory, sendMessage } from "../services/chat.service.js";
 
+import type { NextFunction, Request, Response } from "express";
 import type { SendMessageBody } from "../schemas/chat.schemas.js";
 
 const router: Router = Router();
