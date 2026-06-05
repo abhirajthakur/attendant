@@ -5,7 +5,15 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(8000),
   NODE_ENV: z.enum(["development", "production"]).default("development"),
 
-  GEMINI_API_KEY: z.string(),
+  CORS_ORIGIN: z.url().default("http://localhost:5173"),
+
+  DATABASE_URL: z
+    .url()
+    .refine((url) => url.startsWith("postgres://") || url.startsWith("postgresql://"), {
+      message: "Must be a PostgreSQL connection string",
+    }),
+
+  GEMINI_API_KEY: z.string().nonempty(),
 });
 
 const parsed = envSchema.safeParse(process.env);
