@@ -14,6 +14,9 @@ const envSchema = z.object({
     }),
 
   GEMINI_API_KEY: z.string().nonempty(),
+  GEMINI_MODEL: z.string().default("gemini-2.5-flash-lite"),
+
+  REDIS_URL: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -45,11 +45,6 @@ You are a helpful customer support agent for Spark & Co., a small e-commerce sto
 
 const MAX_TOKENS = 512;
 
-export interface ChatMessage {
-  role: "user" | "assistant";
-  content: string;
-}
-
 export async function generateReply(history: Message[], userMessage: string): Promise<string> {
   const contents = [
     ...history.map((m) => ({
@@ -63,7 +58,7 @@ export async function generateReply(history: Message[], userMessage: string): Pr
   ];
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: env.GEMINI_MODEL,
     contents,
     config: {
       systemInstruction: STORE_KNOWLEDGE,
